@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203e35">
+  <meta name="description" content="Una aventura para Clemente: descubre la historia de los caballos árabes, escucha, explora y juega.">
+  <title>El mundo de Clemente · Caballos árabes</title>
+  <link rel="icon" href="assets/herradura.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="assets/portada.webp" as="image">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#historia">Ir a la historia</a>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="El mundo de Clemente, inicio"><img src="assets/herradura.svg" alt="" width="37" height="40"><span>EL MUNDO DE <strong>Clemente</strong></span></a>
+    <nav aria-label="Explorar la página"><a href="#historia">La historia</a><a href="#conocelos">Conócelos</a><a class="nav-play" href="#juego">¡A jugar!</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <img class="hero-photo" src="assets/portada.webp" alt="Un caballo árabe de pelaje castaño mirando de frente" width="1600" height="1600" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow light">PARA UN GRAN EXPLORADOR</p>
+        <h1 id="titulo">Clemente,<br>¡vamos a conocer<br>los <em>caballos árabes!</em></h1>
+        <p>Un viaje entre arena, aventuras<br>y amigos de cuatro patas.</p>
+        <div class="hero-actions"><a class="button warm" href="#historia">Comenzar la aventura</a><button class="listen light-listen" data-read="intro" type="button"><span aria-hidden="true">◖))</span> Escuchar</button></div>
+      </div>
+      <span class="hero-note">Una historia para descubrir juntos</span>
+      <span class="hero-star" aria-hidden="true">✳</span>
+    </section>
+
+    <section class="story section" id="historia" aria-labelledby="story-title">
+      <div class="section-heading reveal"><div><p class="eyebrow">ÉRASE UNA VEZ…</p><h2 id="story-title">Un caballo del desierto.</h2></div><p>La historia empieza muy lejos de aquí.<br>¡Toca cada parte para viajar!</p></div>
+      <div class="story-tabs" role="tablist" aria-label="Partes de la historia">
+        <button type="button" role="tab" id="tab-desierto" aria-selected="true" aria-controls="story-panel" tabindex="0" data-chapter="0"><span aria-hidden="true">☀</span> El desierto</button>
+        <button type="button" role="tab" id="tab-amigos" aria-selected="false" aria-controls="story-panel" tabindex="-1" data-chapter="1"><span aria-hidden="true">♡</span> Sus amigos</button>
+        <button type="button" role="tab" id="tab-mundo" aria-selected="false" aria-controls="story-panel" tabindex="-1" data-chapter="2"><span aria-hidden="true">◎</span> Por el mundo</button>
+      </div>
+      <div class="story-spread reveal" id="story-panel" role="tabpanel" aria-labelledby="tab-desierto" tabindex="0">
+        <div class="desert-art" aria-hidden="true">
+          <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#efc794"/><stop offset="1" stop-color="#f8dfb9"/></linearGradient></defs><rect width="640" height="440" fill="url(#sky)"/><circle class="sun" cx="480" cy="106" r="48" fill="#fff0bd"/><path d="M0 252Q90 185 205 257T430 243T640 232V440H0Z" fill="#dba77a"/><path d="M0 315Q145 230 310 315T640 287V440H0Z" fill="#c78557"/><path d="M0 390Q190 306 360 365T640 359V440H0Z" fill="#ab6545"/><g class="tent" fill="#6c4a38"><path d="M80 291L146 208L210 291Z"/><path d="M126 291L146 243L165 291Z" fill="#efc794"/><path d="M67 293H224" stroke="#6c4a38" stroke-width="5"/></g><g class="palm" stroke="#5a6b45" stroke-width="8" fill="none" stroke-linecap="round"><path d="M523 279Q513 236 530 198"/><path d="M530 198Q505 170 486 189M530 198Q538 166 561 178M530 198Q563 183 577 208M530 198Q504 188 489 214"/></g><g class="journey-dots" fill="#fce4c3"><circle cx="282" cy="355" r="4"/><circle cx="306" cy="363" r="4"/><circle cx="330" cy="370" r="4"/><circle cx="354" cy="375" r="4"/></g></svg>
+          <span class="art-caption" id="art-caption">Arabia · una tierra de desiertos</span>
+        </div>
+        <div class="story-copy"><p class="eyebrow" id="chapter-time">HACE MUCHÍSIMO TIEMPO</p><h3 id="chapter-title">Todo empezó en Arabia.</h3><p id="chapter-text">En una tierra con grandes desiertos, las personas criaron unos caballos muy resistentes. Podían recorrer caminos largos. Así se desarrolló el caballo árabe.</p><div class="story-bottom"><button class="listen" data-read="chapter" type="button"><span aria-hidden="true">◖))</span> Escuchar esta parte</button><button class="text-button" id="next-chapter" type="button">Siguiente parte <span aria-hidden="true">＋</span></button></div></div>
+      </div>
+    </section>
+
+    <section class="meet section" id="conocelos" aria-labelledby="meet-title">
+      <div class="section-heading reveal"><div><p class="eyebrow">MIRA CON ATENCIÓN</p><h2 id="meet-title">¿Cómo lo reconocemos?</h2></div><p>Orejas atentas y una cola muy especial.<br>¡Este es un caballo árabe de verdad!</p></div>
+      <div class="horse-explorer reveal"><img src="assets/caballo.webp" loading="lazy" alt="Caballo árabe negro, de lado, con cuello curvado y cola levantada" width="1920" height="1280"><button class="hotspot ears" data-feature="0" type="button" aria-label="Descubrir sus orejas" aria-pressed="false">＋</button><button class="hotspot neck" data-feature="1" type="button" aria-label="Descubrir su cuello" aria-pressed="false">＋</button><button class="hotspot tail" data-feature="2" type="button" aria-label="Descubrir su cola" aria-pressed="false">＋</button><div class="explorer-hint"><span aria-hidden="true">＋</span> Toca los círculos para descubrir</div></div>
+      <div class="feature-answer" aria-live="polite"><span class="feature-symbol" id="feature-symbol" aria-hidden="true">✳</span><div><h3 id="feature-title">Un caballo con mucha energía.</h3><p id="feature-text">Los caballos árabes son conocidos por resistir viajes largos.</p></div><button class="listen" data-read="feature" type="button"><span aria-hidden="true">◖))</span> Escuchar</button></div>
+    </section>
+
+    <section class="care section reveal" aria-labelledby="care-title"><span class="care-icon" aria-hidden="true">♡</span><div><p class="eyebrow">LOS BUENOS AMIGOS SE CUIDAN</p><h2 id="care-title">Su mejor regalo: el cariño.</h2><p>Agua limpia, alimento, descanso y buen trato.<br>Si conoces a un caballo, acércate con un adulto y habla suave.</p></div><button class="listen" data-read="care" type="button"><span aria-hidden="true">◖))</span> Escuchar</button></section>
+
+    <section class="quiz section" id="juego" aria-labelledby="quiz-title">
+      <div class="quiz-intro reveal"><p class="eyebrow">TU TURNO, EXPLORADOR</p><h2 id="quiz-title">¡A jugar, Clemente!</h2><p>Tres preguntas para seguir la aventura.<br>Puedes intentarlo todas las veces que quieras.</p><div class="quiz-stars" aria-label="0 de 3 preguntas resueltas"><span>☆</span><span>☆</span><span>☆</span></div></div>
+      <div class="quiz-board reveal"><div id="quiz-active"><div class="quiz-top"><span id="question-count">PREGUNTA 1 DE 3</span><button class="listen" data-read="question" type="button"><span aria-hidden="true">◖))</span> Escuchar</button></div><h3 id="question">¿Dónde comienza la historia del caballo árabe?</h3><div class="answers" id="answers"></div><p id="quiz-feedback" aria-live="polite"></p><button class="button dark" id="next-question" type="button" hidden>Siguiente pregunta</button></div><div id="quiz-finish" hidden><span class="medal" aria-hidden="true">🏅</span><p class="eyebrow">AVENTURA COMPLETADA</p><h3>¡Muy bien, Clemente!</h3><p>Ya conoces un poquito más a los caballos árabes. ¡Sigue explorando!</p><button class="button dark" id="restart" type="button">Volver a jugar</button></div><noscript><p>Activa JavaScript para jugar y descubrir las otras partes de la historia.</p></noscript></div>
+    </section>
+    <div class="closing"><span aria-hidden="true">✳</span><p>El mundo es enorme.<br><em>Tu curiosidad, todavía más.</em></p><a href="#inicio">Volver al comienzo</a></div>
+  </main>
+  <footer><p>Hecho con cariño para Clemente <span aria-hidden="true">♡</span></p><details><summary>Para los grandes · fuentes y fotografías</summary><div class="credits"><p>Historia y características: <a href="https://hrsweb.arabianhorses.org/discover/arabian-horses" target="_blank" rel="noopener noreferrer">Arabian Horse Association</a>. Texto adaptado para pequeños exploradores. Los orígenes exactos de la raza siguen siendo estudiados.</p><p>Fotografía de portada: <a href="https://commons.wikimedia.org/wiki/File:Arabian_horse_1.jpg" target="_blank" rel="noopener noreferrer">Yacoup almahdi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Convertida a WebP y recortada en pantalla; conserva su licencia.</p><p>Caballo negro: <a href="https://commons.wikimedia.org/wiki/File:WM_Nafis_-_Arabian_horse.jpg" target="_blank" rel="noopener noreferrer">OliverSeitz / Wikimedia Commons</a>, dominio público. Convertida a WebP.</p><p>La lectura en voz alta usa las voces disponibles en tu navegador. No hay cuentas, anuncios ni seguimiento.</p></div></details></footer>
+  <p id="audio-status" class="sr-only" role="status"></p>
+</body>
+</html>
