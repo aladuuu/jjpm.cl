@@ -39,9 +39,12 @@ function setChapter(index,focus=false){
   stopReading();chapter=index;const item=chapters[index];
   $('chapter-time').textContent=item.time;$('chapter-title').textContent=item.title;
   $('chapter-text').replaceChildren(...item.paragraphs.map(p=>make('p','',p)));
-  $('chapter-wonder').textContent=item.wonder;$('art-caption').textContent=item.caption;
+  $('chapter-wonder').textContent=item.wonder;
+  const image=chapterImages[index];const photo=photos.find(p=>p.file===image.file);const storyPhoto=$('story-photo');
+  storyPhoto.src=image.file;storyPhoto.alt=photo.alt;storyPhoto.width=image.width;storyPhoto.height=image.height;
+  $('story-photo-caption').textContent=image.caption;
   $('chapter-progress').textContent=`Capítulo ${index+1} de ${chapters.length}`;
-  $('story-panel').setAttribute('aria-labelledby',tabs[index].id);$('story-panel').dataset.scene=index%3;
+  $('story-panel').setAttribute('aria-labelledby',tabs[index].id);
   tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
   $('previous-chapter').disabled=index===0;$('next-chapter').textContent=index===chapters.length-1?'Volver al primer capítulo':'Siguiente capítulo';
   saveProgress();if(focus)tabs[index].focus({preventScroll:true});

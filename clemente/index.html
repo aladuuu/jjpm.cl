@@ -7,11 +7,11 @@
   <meta name="description" content="Una aventura para Clemente: descubre la historia de los caballos árabes, escucha, explora y juega.">
   <title>El mundo de Clemente · Caballos árabes</title>
   <link rel="icon" href="assets/herradura.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="preload" href="assets/portada.webp" as="image">
-  <script src="content.js?v=2" defer></script>
+  <script src="content.js?v=3" defer></script>
   <script src="photos.js?v=2" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#historia">Ir a la historia</a>
@@ -39,11 +39,11 @@
       <div class="section-heading reveal"><div><p class="eyebrow">ÉRASE UNA VEZ…</p><h2 id="story-title">Un caballo del desierto.</h2></div><p>La historia empieza muy lejos de aquí.<br>¡Toca cada parte para viajar!</p></div>
       <p class="chapter-progress" id="chapter-progress">Capítulo 1 de 10</p>
       <div class="story-tabs" role="tablist" aria-label="Capítulos de la historia" id="story-tabs"></div>
-      <div class="story-spread reveal" id="story-panel" role="tabpanel" aria-labelledby="chapter-tab-0" tabindex="0">
-        <div class="desert-art" aria-hidden="true">
-          <svg viewBox="0 0 640 440" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#efc794"/><stop offset="1" stop-color="#f8dfb9"/></linearGradient></defs><rect width="640" height="440" fill="url(#sky)"/><circle class="sun" cx="480" cy="106" r="48" fill="#fff0bd"/><path d="M0 252Q90 185 205 257T430 243T640 232V440H0Z" fill="#dba77a"/><path d="M0 315Q145 230 310 315T640 287V440H0Z" fill="#c78557"/><path d="M0 390Q190 306 360 365T640 359V440H0Z" fill="#ab6545"/><g class="tent" fill="#6c4a38"><path d="M80 291L146 208L210 291Z"/><path d="M126 291L146 243L165 291Z" fill="#efc794"/><path d="M67 293H224" stroke="#6c4a38" stroke-width="5"/></g><g class="palm" stroke="#5a6b45" stroke-width="8" fill="none" stroke-linecap="round"><path d="M523 279Q513 236 530 198"/><path d="M530 198Q505 170 486 189M530 198Q538 166 561 178M530 198Q563 183 577 208M530 198Q504 188 489 214"/></g><g class="journey-dots" fill="#fce4c3"><circle cx="282" cy="355" r="4"/><circle cx="306" cy="363" r="4"/><circle cx="330" cy="370" r="4"/><circle cx="354" cy="375" r="4"/></g></svg>
-          <span class="art-caption" id="art-caption">Arabia · una tierra de desiertos</span>
-        </div>
+      <div class="story-spread" id="story-panel" role="tabpanel" aria-labelledby="chapter-tab-0" tabindex="0">
+        <figure class="story-figure">
+          <img class="story-photo" id="story-photo" src="assets/gallery/horse-19.webp" alt="Una yegua árabe castaña vista de lado en un campo verde." width="960" height="768" loading="lazy">
+          <figcaption class="story-photo-caption" id="story-photo-caption">Un caballo árabe castaño, con su cuello curvado y su crin oscura.</figcaption>
+        </figure>
         <div class="story-copy"><p class="eyebrow" id="chapter-time">HACE MUCHÍSIMO TIEMPO</p><h3 id="chapter-title">Una historia entre arena y sol.</h3><div id="chapter-text"><p>Clemente, imagina una tierra con desiertos, caminos de piedra y cielos enormes. Allí, en Arabia y otras zonas de Oriente Medio, se desarrolló el caballo árabe.</p></div><div class="wonder"><span aria-hidden="true">✦</span><p id="chapter-wonder">¿Qué llevarías para protegerte del sol?</p></div><button class="listen" data-read="chapter" type="button"><span aria-hidden="true">◖))</span> Escuchar este capítulo</button><div class="story-bottom"><button class="text-button" id="previous-chapter" type="button">Capítulo anterior</button><button class="text-button" id="next-chapter" type="button">Siguiente capítulo</button></div></div>
       </div>
     </section>

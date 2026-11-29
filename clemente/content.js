@@ -98,3 +98,67 @@ const videos = [
   {id:'_7QVDa3GdQ0',title:'Una visita al mundo del caballo árabe',channel:'TvAgro',description:'Mira cómo son estos caballos y escucha a las personas que los conocen. Para ver acompañado.'},
   {id:'wbB4UQOODJo',title:'De dónde viene el caballo árabe',channel:'TvAgro',description:'Su origen y sus rasgos en un reportaje con imágenes reales. Para ver acompañado.'}
 ];
+
+// A photograph for each chapter, in story order.
+const chapterImages = [
+  {
+    "file": "assets/gallery/horse-19.webp",
+    "caption": "Un caballo árabe castaño, con su cuello curvado y su crin oscura.",
+    "width": 960,
+    "height": 768
+  },
+  {
+    "file": "assets/gallery/horse-05.webp",
+    "caption": "Una yegua y una persona en Kuwait: una relación de confianza.",
+    "width": 960,
+    "height": 308
+  },
+  {
+    "file": "assets/caballo.webp",
+    "caption": "Agua, alimento y descanso: necesidades de todos los caballos.",
+    "width": 1920,
+    "height": 1280
+  },
+  {
+    "file": "assets/gallery/horse-21.webp",
+    "caption": "Un potrillo árabe: la historia de una nueva generación.",
+    "width": 880,
+    "height": 1100
+  },
+  {
+    "file": "assets/gallery/horse-17.webp",
+    "caption": "Un caballo árabe y su jinete, compañeros de camino.",
+    "width": 960,
+    "height": 640
+  },
+  {
+    "file": "assets/gallery/horse-03.webp",
+    "caption": "Caballos y jinetes en una exposición de caballos árabes en Brasil.",
+    "width": 960,
+    "height": 640
+  },
+  {
+    "file": "assets/portada.webp",
+    "caption": "Ojos, orejas y crin: mira de cerca a este caballo árabe.",
+    "width": 1600,
+    "height": 1600
+  },
+  {
+    "file": "assets/gallery/horse-11.webp",
+    "caption": "Un pelaje de tonos rojizos entre la hierba verde.",
+    "width": 960,
+    "height": 720
+  },
+  {
+    "file": "assets/gallery/horse-18.webp",
+    "caption": "Un caballo árabe trotando junto a una persona.",
+    "width": 960,
+    "height": 640
+  },
+  {
+    "file": "assets/gallery/horse-10.webp",
+    "caption": "Un caballo sorraia y un árabe, acompañados en el campo.",
+    "width": 960,
+    "height": 720
+  }
+];
