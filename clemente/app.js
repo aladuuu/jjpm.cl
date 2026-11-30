@@ -161,7 +161,6 @@ $('close-photo').addEventListener('click',()=>$('photo-dialog').close());
 $('previous-photo').addEventListener('click',()=>movePhoto(-1));$('next-photo').addEventListener('click',()=>movePhoto(1));
 $('photo-dialog').addEventListener('keydown',event=>{if(event.key==='ArrowRight'){event.preventDefault();movePhoto(1);}if(event.key==='ArrowLeft'){event.preventDefault();movePhoto(-1);}});
 $('photo-dialog').addEventListener('click',event=>{if(event.target===$('photo-dialog')){const r=$('photo-dialog').getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)$('photo-dialog').close();}});
-photos.filter(p=>p.file.includes('gallery/')).forEach(p=>{const line=make('p');const source=make('a','',p.title);source.href=p.source;source.target='_blank';source.rel='noopener noreferrer';line.append(source,document.createTextNode(' · '+p.author+' · '),licenseLink(p));$('gallery-credits').append(line);});
 // Six missions of six questions, with progress saved only on this device.
 missions.forEach((mission,i)=>{
   const b=make('button','mission-button');b.type='button';b.dataset.mission=i;
