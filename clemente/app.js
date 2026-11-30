@@ -29,8 +29,11 @@ function renderReadingWords(element,text,start){
 }
 function startReadingHighlight(player,key){
   clearReadingHighlight();
-  const timing=chapterTimings[key];
-  const words=[...$('story-panel').querySelectorAll('.reading-word')];
+  const isAnatomy=key.startsWith('feature-')||key==='inside';
+  const timing=(isAnatomy?anatomyTimings:chapterTimings)[key];
+  const root=key==='inside'?document.querySelector('.inside-grid'):key.startsWith('feature-')?document.querySelector('.feature-answer'):$('story-panel');
+  const follow=$(isAnatomy?'follow-anatomy-reading':'follow-reading');
+  const words=[...root.querySelectorAll('.reading-word')];
   if(!timing||timing.src!==narrationAudio.entries[key].src||words.length!==timing.words.length||words.some((w,i)=>w.textContent!==timing.words[i][2]))return;
   function update(){
     if(currentNarration!==player){clearReadingHighlight();return;}
@@ -44,8 +47,8 @@ function startReadingHighlight(player,key){
         if(block!==activeReadingBlock){
           activeReadingBlock=block;
           const rect=next.getBoundingClientRect();
-          if($('follow-reading').checked&&(rect.top<80||rect.bottom>innerHeight-70))next.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-        }else if($('follow-reading').checked){
+          if(follow.checked&&(rect.top<80||rect.bottom>innerHeight-70))next.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+        }else if(follow.checked){
           const rect=next.getBoundingClientRect();
           if(rect.top<70||rect.bottom>innerHeight-45)next.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
         }
@@ -107,7 +110,10 @@ function setFeature(index){
   img.width=head?1600:1920;img.height=head?1600:1280;
   $('anatomy-photo').classList.toggle('whole-horse',!head);
   $('feature-pin').style.left=item.x+'%';$('feature-pin').style.top=item.y+'%';
-  $('feature-title').textContent=item.name;$('feature-text').textContent=item.text;$('feature-task').textContent=item.task;$('feature-category').textContent=groupNames[item.group];
+  let wordIndex=renderReadingWords($('feature-title'),item.name+'.',0);
+  wordIndex=renderReadingWords($('feature-text'),item.text,wordIndex);
+  renderReadingWords($('feature-task'),item.task,wordIndex);
+  $('feature-category').textContent=groupNames[item.group];
   $('anatomy-progress').textContent=`${discovered.size} de ${features.length} partes descubiertas`;
   document.querySelectorAll('[data-group]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.group)===item.group)));
   $('feature-choices').setAttribute('aria-label','Partes de '+['la cabeza','el cuerpo','las patas'][item.group]);
@@ -120,6 +126,15 @@ function setFeature(index){
 }
 document.querySelectorAll('[data-group]').forEach(button=>button.addEventListener('click',()=>setFeature(features.findIndex(f=>f.group===Number(button.dataset.group)))));
 $('next-feature').addEventListener('click',()=>setFeature((feature+1)%features.length));
+// Internal anatomy follows the same visible word order as its narration.
+let insideWordIndex=0;
+document.querySelectorAll('.inside-grid h3,.inside-grid p').forEach(element=>{
+  const text=element.textContent+(element.tagName==='H3'?'.':'');
+  insideWordIndex=renderReadingWords(element,text,insideWordIndex);
+});
+document.querySelector('.inside-horse').addEventListener('toggle',event=>{
+  if(!event.target.open&&speakingButton?.dataset.read==='inside')stopReading();
+});
 // Photo album and a native, keyboard-accessible lightbox.
 let photoFilter='todos';let visiblePhotos=photos.map((_,i)=>i);let photoPosition=0;
 function licenseLink(photo){const a=make('a','',photo.license);a.href=photo.licenseUrl||photo.source;a.target='_blank';a.rel='noopener noreferrer';return a;}
@@ -263,7 +278,7 @@ document.querySelectorAll('[data-read]').forEach(button=>{
     };
     if(!entry){failed();return;}
     const player=new Audio(entry.src);player.preload='auto';player.defaultPlaybackRate=.9;player.playbackRate=.9;player.preservesPitch=true;currentNarration=player;speakingButton=button;
-    if(button.dataset.read==='chapter')player.onplaying=()=>{if(currentNarration===player)startReadingHighlight(player,key);};
+    if(['chapter','feature','inside'].includes(button.dataset.read))player.onplaying=()=>{if(currentNarration===player)startReadingHighlight(player,key);};
     button.classList.add('is-speaking');button.innerHTML='<span aria-hidden="true">■</span> Detener';button.setAttribute('aria-pressed','true');
     $('audio-status').textContent='Dora está leyendo.';
     player.onended=()=>{if(currentNarration===player){stopReading();$('audio-status').textContent='Lectura terminada.';}};
