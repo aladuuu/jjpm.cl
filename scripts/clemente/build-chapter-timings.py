@@ -21,12 +21,13 @@ manifest = json.loads(manifest_text.split('const narrationAudio = ', 1)[1].strip
 torch.set_num_threads(4)
 pipeline = KPipeline(lang_code='e', repo_id='hexgrad/Kokoro-82M', device='cpu')
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--scope', choices=['chapters', 'anatomy'], default='chapters')
+parser.add_argument('--scope', choices=['chapters', 'anatomy', 'help'], default='chapters')
 args = parser.parse_args()
 anatomy = args.scope == 'anatomy'
+help_scope = args.scope == 'help'
 timings = {}
 for key, text in catalog['texts'].items():
-    selected = (key.startswith('feature-') or key == 'inside') if anatomy else key.startswith('chapter-')
+    selected = key.startswith('help-') if help_scope else (key.startswith('feature-') or key == 'inside') if anatomy else key.startswith('chapter-')
     if not selected:
         continue
     torch.manual_seed(42)
@@ -63,6 +64,6 @@ for key, text in catalog['texts'].items():
     assert all(words[i][1] <= words[i+1][0] + .0001 for i in range(len(words)-1)), key
     timings[key] = {'src': manifest['entries'][key]['src'], 'words': words}
     print(f'{key}: {len(words)} words, MP3 matches byte-for-byte', flush=True)
-output = 'anatomy-timings.js' if anatomy else 'chapter-timings.js'
-variable = 'anatomyTimings' if anatomy else 'chapterTimings'
+output = 'help-timings.js' if help_scope else 'anatomy-timings.js' if anatomy else 'chapter-timings.js'
+variable = 'helpTimings' if help_scope else 'anatomyTimings' if anatomy else 'chapterTimings'
 (ROOT / 'clemente' / output).write_text("'use strict';\nconst " + variable + ' = ' + json.dumps(timings, ensure_ascii=False, separators=(',', ':')) + ';\n')

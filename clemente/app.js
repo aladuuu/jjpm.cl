@@ -29,9 +29,10 @@ function renderReadingWords(element,text,start){
 }
 function startReadingHighlight(player,key){
   clearReadingHighlight();
+  const isHelp=key.startsWith('help-');
   const isAnatomy=key.startsWith('feature-')||key==='inside';
-  const timing=(isAnatomy?anatomyTimings:chapterTimings)[key];
-  const root=key==='inside'?document.querySelector('.inside-grid'):key.startsWith('feature-')?document.querySelector('.feature-answer'):$('story-panel');
+  const timing=(isHelp?helpTimings:isAnatomy?anatomyTimings:chapterTimings)[key];
+  const root=isHelp?$('section-help-dialog'):key==='inside'?document.querySelector('.inside-grid'):key.startsWith('feature-')?document.querySelector('.feature-answer'):$('story-panel');
   const follow=$(isAnatomy?'follow-anatomy-reading':'follow-reading');
   const words=[...root.querySelectorAll('.reading-word')];
   if(!timing||timing.src!==narrationAudio.entries[key].src||words.length!==timing.words.length||words.some((w,i)=>w.textContent!==timing.words[i][2]))return;
@@ -43,8 +44,12 @@ function startReadingHighlight(player,key){
     if(next!==activeReadingWord){
       activeReadingWord?.classList.remove('is-reading');activeReadingWord=next;
       if(next){
-        next.classList.add('is-reading');const block=next.closest('p,h3');
-        if(block!==activeReadingBlock){
+        next.classList.add('is-reading');const block=next.closest('p,h2,h3,li');
+        if(isHelp){
+          const rect=next.getBoundingClientRect();const bounds=root.getBoundingClientRect();
+          const top=Math.max(0,bounds.top)+24;const bottom=Math.min(innerHeight,bounds.bottom)-24;
+          if(rect.top<top||rect.bottom>bottom)root.scrollBy({top:rect.top-(top+bottom)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+        }else if(block!==activeReadingBlock){
           activeReadingBlock=block;
           const rect=next.getBoundingClientRect();
           if(follow.checked&&(rect.top<80||rect.bottom>innerHeight-70))next.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
@@ -262,10 +267,10 @@ const helpDialog=$('section-help-dialog');
 document.querySelectorAll('[data-help]').forEach(button=>button.addEventListener('click',()=>{
   stopReading();if(currentVideo!==null)closeVideo();
   selectedHelp=sectionHelp.find(item=>item.id===button.dataset.help);
-  $('section-help-title').textContent=selectedHelp.title;
-  $('section-help-steps').replaceChildren(...selectedHelp.steps.map(text=>make('li','',text)));
+  let wordIndex=renderReadingWords($('section-help-title'),selectedHelp.title+'.',0);
+  $('section-help-steps').replaceChildren(...selectedHelp.steps.map(text=>{const step=make('li');wordIndex=renderReadingWords(step,text,wordIndex);return step;}));
   helpDialog.querySelector('.audio-error')?.remove();
-  helpDialog.showModal();$('listen-section-help').click();
+  helpDialog.showModal();helpDialog.scrollTop=0;$('listen-section-help').click();
 }));
 $('close-section-help').addEventListener('click',()=>helpDialog.close());
 $('start-section').addEventListener('click',()=>helpDialog.close());
@@ -297,7 +302,7 @@ document.querySelectorAll('[data-read]').forEach(button=>{
     };
     if(!entry){failed();return;}
     const player=new Audio(entry.src);player.preload='auto';player.defaultPlaybackRate=.9;player.playbackRate=.9;player.preservesPitch=true;currentNarration=player;speakingButton=button;
-    if(['chapter','feature','inside'].includes(button.dataset.read))player.onplaying=()=>{if(currentNarration===player)startReadingHighlight(player,key);};
+    if(['chapter','feature','inside','help'].includes(button.dataset.read))player.onplaying=()=>{if(currentNarration===player)startReadingHighlight(player,key);};
     button.classList.add('is-speaking');button.innerHTML='<span aria-hidden="true">■</span> Detener';button.setAttribute('aria-pressed','true');
     $('audio-status').textContent='Dora está leyendo.';
     player.onended=()=>{if(currentNarration===player){stopReading();$('audio-status').textContent='Lectura terminada.';}};

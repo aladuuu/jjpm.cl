@@ -13,6 +13,7 @@ node scripts/clemente/build-narration-catalog.mjs
 python scripts/clemente/generate-narration.py
 python scripts/clemente/build-chapter-timings.py
 python scripts/clemente/build-chapter-timings.py --scope anatomy
+python scripts/clemente/build-chapter-timings.py --scope help
 ```
 
 Para probar únicamente una narración:
@@ -36,3 +37,5 @@ El modelo y el software Kokoro se publican con licencia Apache 2.0. No se distri
 Los diez capítulos, las veinte partes del cuerpo y los tres textos de anatomía interna resaltan las palabras según las duraciones de fonemas de Kokoro y el reloj del audio. El generador de marcas verifica que los MP3 reconstruidos sean idénticos a los publicados. Regenerar las marcas después de cambiar el texto o el audio; si no coinciden, la página omite el resaltado. La reproducción usa velocidad 0,9 y conserva el tono de voz.
 
 Cada sección tiene un botón «Cómo jugar» junto al título. Las instrucciones visibles y narradas provienen de `section-help.js`; después de editarlas, reconstruir el catálogo y generar las claves `help-*` afectadas. Al cerrar las instrucciones se detiene su audio.
+
+Los modales «Cómo jugar» resaltan el título y cada paso según las marcas de `help-timings.js`. Regenerarlas con `--scope help` cuando cambien sus grabaciones. El seguimiento desplaza solo el contenido del modal y al cerrarlo se limpia el resaltado.
