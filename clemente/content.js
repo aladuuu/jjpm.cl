@@ -13,7 +13,7 @@ const chapters = [
 ];
 const features = [
   {name:'Orejas',group:0,x:45,y:13,text:'Se mueven para escuchar sonidos de distintas direcciones. También nos dan pistas sobre cómo se siente. Hay que mirar todo su cuerpo para entenderlo.',task:'Mueve tus orejas con las manos. ¡Las del caballo sí pueden girar!'},
-  {name:'Ojos',group:0,x:37,y:36,text:'Están a los lados de la cabeza y le permiten ver una gran parte de su alrededor. No ve igual de bien justo detrás de él.',task:'Encuentra sus dos ojos en la foto.'},
+  {name:'Ojos',group:0,x:44,y:36,text:'Están a los lados de la cabeza y le permiten ver una gran parte de su alrededor. No ve igual de bien justo detrás de él.',task:'Encuentra sus dos ojos en la foto.'},
   {name:'Frente',group:0,x:49,y:29,text:'Es la zona de la cara situada entre las orejas y por encima de los ojos. En esta foto la vemos de frente.',task:'Señala tu frente y después la del caballo.'},
   {name:'Hocico',group:0,x:50,y:62,text:'Es la parte de delante de la cara. Allí están la boca, los labios y la nariz. Sus labios lo ayudan a tomar el alimento.',task:'¿Ves cómo el hocico es más oscuro que su cara?'},
   {name:'Ollares',group:0,x:55,y:56,text:'Son los dos agujeros de la nariz. Por ellos entra y sale el aire cuando respira. ¡El caballo respira por la nariz!',task:'Encuentra uno a cada lado del hocico.'},
