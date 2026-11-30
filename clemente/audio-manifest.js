@@ -28,8 +28,8 @@ const narrationAudio = {
       "duration": 19.805
     },
     "help-conocelos": {
-      "src": "audio/help-conocelos-07fd92142000.mp3",
-      "duration": 21.655
+      "src": "audio/help-conocelos-1c599273c8b5.mp3",
+      "duration": 21.405
     },
     "help-fotos": {
       "src": "audio/help-fotos-f73189a6c24f.mp3",

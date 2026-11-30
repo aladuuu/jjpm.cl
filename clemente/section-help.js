@@ -27,7 +27,7 @@ const sectionHelp = [
     "title": "Un explorador del cuerpo",
     "steps": [
       "Elige La cabeza, El cuerpo o Las patas. Después toca el nombre de una parte.",
-      "El signo más en la foto te muestra dónde está. Lee su explicación y prueba la pequeña actividad.",
+      "La mano en la foto te señala dónde está. Lee su explicación y prueba la pequeña actividad.",
       "Toca Escuchar para seguir las palabras con Dora, o Descubrir otra parte para explorar más.",
       "Abre ¿Y qué hay dentro de un caballo? para descubrir sus órganos."
     ]
