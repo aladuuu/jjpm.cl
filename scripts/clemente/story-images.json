@@ -1,0 +1,52 @@
+[
+  {
+    "chapter": 1,
+    "source": "Amanecer entre dunas y nobleza.png",
+    "output": "assets/story/chapter-01.webp"
+  },
+  {
+    "chapter": 2,
+    "source": "Encuentro cálido en el campamento desértico.png",
+    "output": "assets/story/chapter-02.webp"
+  },
+  {
+    "chapter": 3,
+    "source": "Descanso en el oasis del desierto.png",
+    "output": "assets/story/chapter-03.webp"
+  },
+  {
+    "chapter": 4,
+    "source": "Aprendiendo entre caballos y desierto.png",
+    "output": "assets/story/chapter-04.webp"
+  },
+  {
+    "chapter": 5,
+    "source": "Caravana hacia la ciudadela dorada.png",
+    "output": "assets/story/chapter-05.webp"
+  },
+  {
+    "chapter": 6,
+    "source": "Explorando el mundo entre caballos.png",
+    "output": "assets/story/chapter-06.webp"
+  },
+  {
+    "chapter": 7,
+    "source": "Encuentro dorado en el desierto.png",
+    "output": "assets/story/chapter-07.webp"
+  },
+  {
+    "chapter": 8,
+    "source": "image_gen: exec-3bd04289-fc6a-46b1-8977-13892ff4ac86.png",
+    "output": "assets/story/chapter-08.webp"
+  },
+  {
+    "chapter": 9,
+    "source": "image_gen: exec-6ce6fbf8-0f4c-4b4c-8879-c00141d0cc67.png",
+    "output": "assets/story/chapter-09.webp"
+  },
+  {
+    "chapter": 10,
+    "source": "image_gen: exec-332d0415-f335-45f8-8daa-ec33dd0f5e62.png",
+    "output": "assets/story/chapter-10.webp"
+  }
+]

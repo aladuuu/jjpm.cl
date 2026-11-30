@@ -87,7 +87,7 @@ function setChapter(index,focus=false){
   $('chapter-text').replaceChildren(...item.paragraphs.map(text=>{const p=make('p');wordIndex=renderReadingWords(p,text,wordIndex);return p;}));
   renderReadingWords($('chapter-wonder'),'Ahora imagina: '+item.wonder,wordIndex);
   const image=chapterImages[index];const photo=photos.find(p=>p.file===image.file);const storyPhoto=$('story-photo');
-  storyPhoto.src=image.file;storyPhoto.alt=photo.alt;storyPhoto.width=image.width;storyPhoto.height=image.height;
+  storyPhoto.src=image.file;storyPhoto.alt=image.alt||photo.alt;storyPhoto.width=image.width;storyPhoto.height=image.height;
   $('story-photo-caption').textContent=image.caption;
   $('chapter-progress').textContent=`Capítulo ${index+1} de ${chapters.length}`;
   $('story-panel').setAttribute('aria-labelledby',tabs[index].id);
