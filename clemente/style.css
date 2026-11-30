@@ -25,3 +25,6 @@
 /* Clemente and his horse share the new landscape cover. */
 .hero-photo{width:100%;object-position:50% 40%}.hero-shade{background:linear-gradient(90deg,#17372ff5 0%,#17372fe6 24%,#17372f9c 42%,#17372f22 62%,transparent 78%)}
 @media(max-width:650px){.hero-photo{width:100%;height:65%;object-position:77% 25%}.hero-shade{background:linear-gradient(0deg,#203e35 0%,#203e35 21%,#203e35f0 36%,#203e3530 63%,#203e3510 100%)}}
+
+/* The farewell image sits behind the message. */
+.closing{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:clamp(380px,33.4vw,620px);padding:0;overflow:hidden}.closing-photo{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}.closing::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#102b2473 0%,#102b24a6 45%,#102b24d9 100%)}.closing-copy{position:relative;width:100%;padding:55px 20px}.closing-copy>span{color:var(--sand);font-size:40px}.closing a{text-shadow:0 1px 4px #0008}@media(max-width:650px){.closing{min-height:420px}.closing-photo{object-position:18% 50%}.closing-copy{padding:45px 20px}.closing-copy>span{font-size:32px}}
