@@ -19,6 +19,46 @@ const narrationAudio = {
       "src": "audio/care-game-finish-443a7ea21553.mp3",
       "duration": 6.1
     },
+    "help-inicio": {
+      "src": "audio/help-inicio-48babb18c6eb.mp3",
+      "duration": 12.35
+    },
+    "help-historia": {
+      "src": "audio/help-historia-e716b5053c59.mp3",
+      "duration": 19.805
+    },
+    "help-conocelos": {
+      "src": "audio/help-conocelos-07fd92142000.mp3",
+      "duration": 21.655
+    },
+    "help-fotos": {
+      "src": "audio/help-fotos-f73189a6c24f.mp3",
+      "duration": 18.005
+    },
+    "help-carino": {
+      "src": "audio/help-carino-27d782162242.mp3",
+      "duration": 14.426
+    },
+    "help-juego": {
+      "src": "audio/help-juego-6432009bf792.mp3",
+      "duration": 14.85
+    },
+    "help-preguntas": {
+      "src": "audio/help-preguntas-cbe46403e5de.mp3",
+      "duration": 24.83
+    },
+    "help-memoria": {
+      "src": "audio/help-memoria-4387386d307c.mp3",
+      "duration": 22.08
+    },
+    "help-cuidados": {
+      "src": "audio/help-cuidados-cc7803c0da6b.mp3",
+      "duration": 19.68
+    },
+    "help-videos": {
+      "src": "audio/help-videos-02824d0c34e8.mp3",
+      "duration": 19.655
+    },
     "chapter-0": {
       "src": "audio/chapter-0-d5fa83183219.mp3",
       "duration": 31.055

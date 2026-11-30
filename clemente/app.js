@@ -257,7 +257,26 @@ videos.forEach((video,index)=>{
   });article.append(b,make('p','',video.description));$('video-grid').append(article);
 });
 $('close-video').addEventListener('click',()=>{const selected=currentVideo;closeVideo();if(selected!==null)document.querySelectorAll('.video-select')[selected].focus({preventScroll:true});});
+let selectedHelp=null;
+const helpDialog=$('section-help-dialog');
+document.querySelectorAll('[data-help]').forEach(button=>button.addEventListener('click',()=>{
+  stopReading();if(currentVideo!==null)closeVideo();
+  selectedHelp=sectionHelp.find(item=>item.id===button.dataset.help);
+  $('section-help-title').textContent=selectedHelp.title;
+  $('section-help-steps').replaceChildren(...selectedHelp.steps.map(text=>make('li','',text)));
+  helpDialog.querySelector('.audio-error')?.remove();
+  helpDialog.showModal();$('listen-section-help').click();
+}));
+$('close-section-help').addEventListener('click',()=>helpDialog.close());
+$('start-section').addEventListener('click',()=>helpDialog.close());
+helpDialog.addEventListener('close',()=>{if(speakingButton?.dataset.read==='help')stopReading();});
+helpDialog.addEventListener('click',event=>{
+  if(event.target!==helpDialog)return;
+  const rect=helpDialog.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)helpDialog.close();
+});
 function narrationKey(kind){
+  if(kind==='help')return 'help-'+selectedHelp.id;
   if(kind==='chapter')return `chapter-${chapter}`;
   if(kind==='feature')return `feature-${feature}`;
   if(kind==='question')return `question-${question}`;

@@ -7,12 +7,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const context = vm.createContext({});
 vm.runInContext(await readFile(path.join(root, 'clemente/content.js'), 'utf8') + '\nglobalThis.data = { chapters, features, questions, careRounds };', context);
 const { chapters, features, questions, careRounds } = context.data;
+vm.runInContext(await readFile(path.join(root, 'clemente/section-help.js'), 'utf8') + '\nglobalThis.helpData = sectionHelp;', context);
 const texts = {
   intro: '¡Hola, Clemente! Esta aventura tiene diez capítulos, veinte partes del caballo, un álbum de fotos, tres juegos y seis videos. Elige lo que quieras explorar.',
   inside: 'Huesos y músculos. Los huesos sostienen su cuerpo. Los músculos y los tendones ayudan a moverlo. Las articulaciones son uniones donde puede doblarse.\nCorazón y pulmones. El corazón bombea la sangre. Los pulmones toman oxígeno del aire. ¡Trabajan también cuando el caballo descansa!\nSu digestión. Los dientes trituran el alimento. Después, el estómago y los intestinos siguen el trabajo. Su cuerpo está preparado para comer plantas.',
   care: 'Los caballos necesitan agua limpia, alimento, descanso, compañía y buen trato. Si conoces a uno, acércate con un adulto y habla suave.',
   'care-game-finish': '¡Un gran amigo de los caballos! Hoy ayudaste a cuidar, acompañar y respetar. ¡Muy bien, Clemente!',
 };
+context.helpData.forEach(item => { texts['help-' + item.id] = item.title + '. ' + item.steps.join(' '); });
 chapters.forEach((c, i) => { texts[`chapter-${i}`] = [c.title, ...c.paragraphs, 'Ahora imagina: ' + c.wonder].join('\n'); });
 features.forEach((f, i) => { texts[`feature-${i}`] = f.name + '. ' + f.text + ' ' + f.task; });
 questions.forEach((q, i) => {

@@ -21,7 +21,7 @@ Para probar únicamente una narración:
 python scripts/clemente/generate-narration.py --only intro
 ```
 
-El catálogo se construye a partir de `content.js` y de los textos fijos de los controles. Incluye capítulos, anatomía, preguntas, pistas, respuestas, instrucciones de memoria y misiones de cuidados. Si se modifican textos fijos de la página, actualice también el catálogo.
+El catálogo se construye a partir de `content.js`, `section-help.js` y de los textos fijos de los controles. Incluye capítulos, anatomía, preguntas, pistas, respuestas, instrucciones de memoria y misiones de cuidados. Si se modifican textos fijos de la página, actualice también el catálogo.
 
 El generador divide el texto en segmentos cortos, usa velocidad 0,92, añade pausas entre segmentos, normaliza el volumen y exporta MP3 mono a 24 kHz / 96 kbps. Los nombres incluyen una huella del texto y la configuración para permitir regeneraciones parciales. Solo escribe `audio-manifest.js` cuando están disponibles todas las grabaciones.
 
@@ -34,3 +34,5 @@ Voz: https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
 El modelo y el software Kokoro se publican con licencia Apache 2.0. No se distribuyen pesos del modelo ni dependencias en la página; solo las grabaciones y los textos originales de Clemente.
 
 Los diez capítulos, las veinte partes del cuerpo y los tres textos de anatomía interna resaltan las palabras según las duraciones de fonemas de Kokoro y el reloj del audio. El generador de marcas verifica que los MP3 reconstruidos sean idénticos a los publicados. Regenerar las marcas después de cambiar el texto o el audio; si no coinciden, la página omite el resaltado. La reproducción usa velocidad 0,9 y conserva el tono de voz.
+
+Cada sección tiene un botón «Cómo jugar» junto al título. Las instrucciones visibles y narradas provienen de `section-help.js`; después de editarlas, reconstruir el catálogo y generar las claves `help-*` afectadas. Al cerrar las instrucciones se detiene su audio.
