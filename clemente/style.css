@@ -14,3 +14,5 @@
 .story-photo{display:block;width:100%;height:auto;max-height:590px;object-fit:contain;background:#e9e7db;border-radius:6px}
 .story-photo-caption{padding:14px 2px 0;font-size:14px;line-height:1.7;color:#59644e}
 @media(max-width:650px){.story-figure{position:static;top:auto;width:100%}.story-photo{max-height:430px}.story-photo-caption{padding-top:12px;font-size:14px}}
+
+.audio-error{display:block;color:#a74728;font-size:14px;line-height:1.5;padding:8px 0;max-width:320px}.hero .audio-error{color:var(--sand)}

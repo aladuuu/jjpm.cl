@@ -11,10 +11,11 @@ const completed=new Set((Array.isArray(saved.completed)?saved.completed:[]).filt
 const discovered=new Set((Array.isArray(saved.discovered)?saved.discovered:[]).filter(n=>Number.isInteger(n)&&n>=0&&n<features.length));
 let answered=false;
 let speakingButton=null;
-let currentSpeech=null;
+let currentNarration=null;
 function saveProgress(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({chapter,question,completed:[...completed],discovered:[...discovered]}));}catch{canSave=false;}}
 function stopReading(){
-  currentSpeech=null;if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  const player=currentNarration;currentNarration=null;
+  if(player){player.pause();player.removeAttribute('src');player.load();}
   if(speakingButton){speakingButton.classList.remove('is-speaking');speakingButton.innerHTML=speakingButton.dataset.original;speakingButton.setAttribute('aria-pressed','false');speakingButton=null;}
 }
 // Ten chapters, with keyboard navigation and a separate listening control.
@@ -110,7 +111,7 @@ function updateProgress(){
 }
 function showCorrect(item){
   [...$('answers').children].forEach((b,i)=>{b.disabled=true;b.classList.toggle('correct',i===item.correct);b.classList.remove('wrong');});
-  $('quiz-feedback').textContent=item.yes;document.querySelector('.feedback-listen').hidden=!('speechSynthesis' in window);
+  $('quiz-feedback').textContent=item.yes;document.querySelector('.feedback-listen').hidden=false;
   $('next-question').textContent=completed.size===questions.length?'Ver mi medalla':(question%6===5?'Seguir con otra misión':'Siguiente pregunta');$('next-question').hidden=false;
 }
 function renderQuestion(focus=false){
@@ -121,7 +122,7 @@ function renderQuestion(focus=false){
     b.addEventListener('click',()=>{
       if(answered)return;stopReading();[...$('answers').children].forEach(a=>a.classList.remove('wrong'));
       if(index===item.correct){answered=true;completed.add(question);showCorrect(item);updateProgress();saveProgress();$('next-question').focus({preventScroll:true});}
-      else{b.classList.add('wrong');$('quiz-feedback').textContent='¡Probemos otra vez! '+item.hint;document.querySelector('.feedback-listen').hidden=!('speechSynthesis' in window);}
+      else{b.classList.add('wrong');$('quiz-feedback').textContent='¡Probemos otra vez! '+item.hint;document.querySelector('.feedback-listen').hidden=false;}
     });return b;
   }));
   if(answered)showCorrect(item);updateProgress();
@@ -140,6 +141,7 @@ const memoryPhotoIndices=[0,2,3,5,6,8,9,10];
 function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;}
 function memoryStatus(){$('memory-status').textContent=`${memoryMatches} de ${pairs} parejas · ${memoryTries} ${memoryTries===1?'intento':'intentos'}`;}
 function startMemory(count=pairs){
+  stopReading();
   if(memoryTimer!==null){clearTimeout(memoryTimer);memoryTimer=null;}pairs=count;flipped=[];memoryMatches=0;memoryTries=0;memoryLocked=false;
   document.querySelectorAll('[data-pairs]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.pairs)===count)));
   $('memory-message').textContent='¡Vamos a buscar la primera pareja!';memoryStatus();
@@ -165,9 +167,9 @@ function startMemory(count=pairs){
 }
 document.querySelectorAll('[data-pairs]').forEach(b=>b.addEventListener('click',()=>startMemory(Number(b.dataset.pairs))));$('restart-memory').addEventListener('click',()=>startMemory());
 // Twelve care decisions, with explanations and unlimited retries.
-let careRound=0;let careAnswered=false;
+let careRound=0;let careAnswered=false;let careFinished=false;
 function renderCare(){
-  careAnswered=false;const item=careRounds[careRound];$('care-count').textContent=`MISIÓN ${careRound+1} DE ${careRounds.length}`;$('care-round-icon').textContent=item.icon;$('care-question').textContent=item.text;$('care-feedback').textContent='';$('care-next').hidden=true;
+  careAnswered=false;careFinished=false;const item=careRounds[careRound];$('care-count').textContent=`MISIÓN ${careRound+1} DE ${careRounds.length}`;$('care-round-icon').textContent=item.icon;$('care-question').textContent=item.text;$('care-feedback').textContent='';$('care-next').hidden=true;
   $('care-options').replaceChildren(...item.options.map((label,i)=>{const b=make('button','care-option',label);b.type='button';b.addEventListener('click',()=>{
     if(careAnswered)return;stopReading();[...$('care-options').children].forEach(o=>o.classList.remove('wrong'));
     if(i===item.correct){careAnswered=true;b.classList.add('correct');[...$('care-options').children].forEach(o=>o.disabled=true);$('care-feedback').textContent='¡Muy bien! '+item.explanation;$('care-next').textContent=careRound===careRounds.length-1?'Terminar el día':'Siguiente misión';$('care-next').hidden=false;$('care-next').focus({preventScroll:true});}
@@ -177,7 +179,7 @@ function renderCare(){
 $('care-next').addEventListener('click',()=>{
   if(!careAnswered)return;stopReading();
   if(careRound<careRounds.length-1){careRound++;renderCare();$('care-question').tabIndex=-1;$('care-question').focus({preventScroll:true});}
-  else{$('care-count').textContent='¡LAS 12 MISIONES COMPLETADAS!';$('care-round-icon').textContent='🏅';$('care-question').textContent='¡Un gran amigo de los caballos!';$('care-options').replaceChildren();$('care-feedback').textContent='Hoy ayudaste a cuidar, acompañar y respetar. ¡Muy bien, Clemente!';$('care-next').hidden=true;}
+  else{careFinished=true;$('care-count').textContent='¡LAS 12 MISIONES COMPLETADAS!';$('care-round-icon').textContent='🏅';$('care-question').textContent='¡Un gran amigo de los caballos!';$('care-options').replaceChildren();$('care-feedback').textContent='Hoy ayudaste a cuidar, acompañar y respetar. ¡Muy bien, Clemente!';$('care-next').hidden=true;}
 });
 $('care-restart').addEventListener('click',()=>{stopReading();careRound=0;renderCare();});
 // Only one YouTube player exists, created after an explicit video selection.
@@ -195,29 +197,32 @@ videos.forEach((video,index)=>{
   });article.append(b,make('p','',video.description));$('video-grid').append(article);
 });
 $('close-video').addEventListener('click',()=>{const selected=currentVideo;closeVideo();if(selected!==null)document.querySelectorAll('.video-select')[selected].focus({preventScroll:true});});
-function readingText(kind){
-  if(kind==='intro')return '¡Hola, Clemente! Esta aventura tiene diez capítulos, veinte partes del caballo, un álbum de fotos, tres juegos y seis videos. Elige lo que quieras explorar.';
-  if(kind==='chapter'){const c=chapters[chapter];return c.title+' '+c.paragraphs.join(' ')+' Ahora imagina: '+c.wonder;}
-  if(kind==='feature'){const f=features[feature];return f.name+'. '+f.text+' '+f.task;}
-  if(kind==='inside')return document.querySelector('.inside-grid').textContent;
-  if(kind==='care')return 'Los caballos necesitan agua limpia, alimento, descanso, compañía y buen trato. Si conoces a uno, acércate con un adulto y habla suave.';
-  if(kind==='feedback')return $('quiz-feedback').textContent;
-  if(kind==='memory')return `Encuentra ${pairs} parejas de caballos. Toca una foto y después otra. Si son iguales, se quedan descubiertas. Si son distintas, recuerda dónde están y prueba otra vez. No hay reloj. ¡Tómate tu tiempo!`;
-  if(kind==='care-game')return $('care-question').textContent+' '+(careAnswered?$('care-feedback').textContent:careRounds[careRound].options.map((s,i)=>`Opción ${i+1}: ${s}.`).join(' '));
-  const q=questions[question];return q.text+' '+q.options.map((o,i)=>`Opción ${i+1}: ${o[1]}.`).join(' ');
+function narrationKey(kind){
+  if(kind==='chapter')return `chapter-${chapter}`;
+  if(kind==='feature')return `feature-${feature}`;
+  if(kind==='question')return `question-${question}`;
+  if(kind==='feedback')return `${answered?'correct':'hint'}-${question}`;
+  if(kind==='memory')return `memory-${pairs}`;
+  if(kind==='care-game')return careFinished?'care-game-finish':`care-game-${careAnswered?'answer-':''}${careRound}`;
+  return kind;
 }
 document.querySelectorAll('[data-read]').forEach(button=>{
-  if(!('speechSynthesis' in window)){button.hidden=true;return;}
   button.dataset.original=button.innerHTML;button.setAttribute('aria-pressed','false');
   button.addEventListener('click',()=>{
     const same=speakingButton===button;stopReading();if(same)return;
     if(currentVideo!==null)closeVideo();
-    const utterance=new SpeechSynthesisUtterance(readingText(button.dataset.read));utterance.lang='es-CL';utterance.rate=.87;
-    const voices=speechSynthesis.getVoices();const voice=voices.find(v=>/^es[-_]CL/i.test(v.lang))||voices.find(v=>/^es[-_]MX/i.test(v.lang))||voices.find(v=>/^es/i.test(v.lang));if(voice)utterance.voice=voice;
-    speakingButton=button;currentSpeech=utterance;button.classList.add('is-speaking');button.innerHTML='<span aria-hidden="true">■</span> Detener';button.setAttribute('aria-pressed','true');
-    utterance.onend=()=>{if(currentSpeech===utterance){stopReading();$('audio-status').textContent='Lectura terminada.';}};
-    utterance.onerror=event=>{if(currentSpeech===utterance){stopReading();if(!['canceled','interrupted'].includes(event.error))$('audio-status').textContent='La voz no está disponible en este navegador.';}};
-    speechSynthesis.speak(utterance);
+    button.parentElement.querySelector('.audio-error')?.remove();
+    const entry=narrationAudio.entries[narrationKey(button.dataset.read)];
+    const failed=()=>{
+      stopReading();const message=make('span','audio-error','No se pudo cargar la voz. Toca Escuchar para intentarlo otra vez.');message.setAttribute('role','status');button.insertAdjacentElement('afterend',message);
+    };
+    if(!entry){failed();return;}
+    const player=new Audio(entry.src);player.preload='auto';currentNarration=player;speakingButton=button;
+    button.classList.add('is-speaking');button.innerHTML='<span aria-hidden="true">■</span> Detener';button.setAttribute('aria-pressed','true');
+    $('audio-status').textContent='Dora está leyendo.';
+    player.onended=()=>{if(currentNarration===player){stopReading();$('audio-status').textContent='Lectura terminada.';}};
+    player.onerror=()=>{if(currentNarration===player)failed();};
+    player.play().catch(()=>{if(currentNarration===player)failed();});
   });
 });
 window.addEventListener('pagehide',()=>{
