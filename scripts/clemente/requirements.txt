@@ -1,0 +1,5 @@
+kokoro==0.9.4
+misaki[en]==0.9.4
+torch==2.15.0
+transformers==4.57.6
+soundfile==0.14.0

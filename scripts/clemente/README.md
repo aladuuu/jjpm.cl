@@ -1,0 +1,32 @@
+# Narración de Clemente
+
+Los botones de escuchar reproducen archivos MP3 generados localmente con Kokoro-82M y la voz española `ef_dora`. No se necesita una API ni generar audio durante una visita.
+
+## Regenerar
+
+Requisitos: Python 3.12, Node.js y FFmpeg (incluido `ffprobe`). Cree un entorno virtual fuera del sitio y use su Python para instalar `requirements.txt`.
+
+Desde la raíz del repositorio:
+
+```sh
+node scripts/clemente/build-narration-catalog.mjs
+python scripts/clemente/generate-narration.py
+```
+
+Para probar únicamente una narración:
+
+```sh
+python scripts/clemente/generate-narration.py --only intro
+```
+
+El catálogo se construye a partir de `content.js` y de los textos fijos de los controles. Incluye capítulos, anatomía, preguntas, pistas, respuestas, instrucciones de memoria y misiones de cuidados. Si se modifican textos fijos de la página, actualice también el catálogo.
+
+El generador divide el texto en segmentos cortos, usa velocidad 0,92, añade pausas entre segmentos, normaliza el volumen y exporta MP3 mono a 24 kHz / 96 kbps. Los nombres incluyen una huella del texto y la configuración para permitir regeneraciones parciales. Solo escribe `audio-manifest.js` cuando están disponibles todas las grabaciones.
+
+Antes de publicar, compruebe que el catálogo y el manifiesto tienen las mismas claves y pruebe reproducción, detención, cambio de capítulo y los dos estados de las pistas. Los audios anteriores que ya no figuren en el manifiesto pueden retirarse después de revisar el cambio.
+
+Kokoro: https://huggingface.co/hexgrad/Kokoro-82M
+
+Voz: https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
+
+El modelo y el software Kokoro se publican con licencia Apache 2.0. No se distribuyen pesos del modelo ni dependencias en la página; solo las grabaciones y los textos originales de Clemente.
