@@ -11,6 +11,7 @@ Desde la raíz del repositorio:
 ```sh
 node scripts/clemente/build-narration-catalog.mjs
 python scripts/clemente/generate-narration.py
+python scripts/clemente/build-chapter-timings.py
 ```
 
 Para probar únicamente una narración:
@@ -30,3 +31,5 @@ Kokoro: https://huggingface.co/hexgrad/Kokoro-82M
 Voz: https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
 
 El modelo y el software Kokoro se publican con licencia Apache 2.0. No se distribuyen pesos del modelo ni dependencias en la página; solo las grabaciones y los textos originales de Clemente.
+
+Los diez capítulos resaltan las palabras según las duraciones de fonemas de Kokoro y el reloj del audio. El generador de marcas verifica que los MP3 reconstruidos sean idénticos a los publicados. Regenerar las marcas después de cambiar el texto o el audio; si no coinciden, la página omite el resaltado. La reproducción usa velocidad 0,9 y conserva el tono de voz.

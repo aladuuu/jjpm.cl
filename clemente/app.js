@@ -12,8 +12,52 @@ const discovered=new Set((Array.isArray(saved.discovered)?saved.discovered:[]).f
 let answered=false;
 let speakingButton=null;
 let currentNarration=null;
+let readingFrame=0;
+let activeReadingWord=null;
+let activeReadingBlock=null;
+function clearReadingHighlight(){
+  cancelAnimationFrame(readingFrame);readingFrame=0;
+  activeReadingWord?.classList.remove('is-reading');activeReadingWord=null;activeReadingBlock=null;
+}
+function renderReadingWords(element,text,start){
+  let index=start;
+  element.replaceChildren(...text.split(/(\s+)/).filter(Boolean).map(part=>{
+    if(/^\s+$/.test(part))return document.createTextNode(part);
+    const word=make('span','reading-word',part);word.dataset.wordIndex=index++;return word;
+  }));
+  return index;
+}
+function startReadingHighlight(player,key){
+  clearReadingHighlight();
+  const timing=chapterTimings[key];
+  const words=[...$('story-panel').querySelectorAll('.reading-word')];
+  if(!timing||timing.src!==narrationAudio.entries[key].src||words.length!==timing.words.length||words.some((w,i)=>w.textContent!==timing.words[i][2]))return;
+  function update(){
+    if(currentNarration!==player){clearReadingHighlight();return;}
+    const time=player.currentTime;
+    const index=timing.words.findIndex(([start,end])=>time>=start&&time<end);
+    const next=index<0?null:words[index];
+    if(next!==activeReadingWord){
+      activeReadingWord?.classList.remove('is-reading');activeReadingWord=next;
+      if(next){
+        next.classList.add('is-reading');const block=next.closest('p,h3');
+        if(block!==activeReadingBlock){
+          activeReadingBlock=block;
+          const rect=next.getBoundingClientRect();
+          if($('follow-reading').checked&&(rect.top<80||rect.bottom>innerHeight-70))next.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+        }else if($('follow-reading').checked){
+          const rect=next.getBoundingClientRect();
+          if(rect.top<70||rect.bottom>innerHeight-45)next.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+        }
+      }
+    }
+    readingFrame=requestAnimationFrame(update);
+  }
+  update();
+}
 function saveProgress(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({chapter,question,completed:[...completed],discovered:[...discovered]}));}catch{canSave=false;}}
 function stopReading(){
+  clearReadingHighlight();
   const player=currentNarration;currentNarration=null;
   if(player){player.pause();player.removeAttribute('src');player.load();}
   if(speakingButton){speakingButton.classList.remove('is-speaking');speakingButton.innerHTML=speakingButton.dataset.original;speakingButton.setAttribute('aria-pressed','false');speakingButton=null;}
@@ -38,9 +82,10 @@ chapters.forEach((item,index)=>{
 const tabs=[...document.querySelectorAll('[data-chapter]')];
 function setChapter(index,focus=false){
   stopReading();chapter=index;const item=chapters[index];
-  $('chapter-time').textContent=item.time;$('chapter-title').textContent=item.title;
-  $('chapter-text').replaceChildren(...item.paragraphs.map(p=>make('p','',p)));
-  $('chapter-wonder').textContent=item.wonder;
+  $('chapter-time').textContent=item.time;
+  let wordIndex=renderReadingWords($('chapter-title'),item.title,0);
+  $('chapter-text').replaceChildren(...item.paragraphs.map(text=>{const p=make('p');wordIndex=renderReadingWords(p,text,wordIndex);return p;}));
+  renderReadingWords($('chapter-wonder'),'Ahora imagina: '+item.wonder,wordIndex);
   const image=chapterImages[index];const photo=photos.find(p=>p.file===image.file);const storyPhoto=$('story-photo');
   storyPhoto.src=image.file;storyPhoto.alt=photo.alt;storyPhoto.width=image.width;storyPhoto.height=image.height;
   $('story-photo-caption').textContent=image.caption;
@@ -212,12 +257,13 @@ document.querySelectorAll('[data-read]').forEach(button=>{
     const same=speakingButton===button;stopReading();if(same)return;
     if(currentVideo!==null)closeVideo();
     button.parentElement.querySelector('.audio-error')?.remove();
-    const entry=narrationAudio.entries[narrationKey(button.dataset.read)];
+    const key=narrationKey(button.dataset.read);const entry=narrationAudio.entries[key];
     const failed=()=>{
       stopReading();const message=make('span','audio-error','No se pudo cargar la voz. Toca Escuchar para intentarlo otra vez.');message.setAttribute('role','status');button.insertAdjacentElement('afterend',message);
     };
     if(!entry){failed();return;}
-    const player=new Audio(entry.src);player.preload='auto';currentNarration=player;speakingButton=button;
+    const player=new Audio(entry.src);player.preload='auto';player.defaultPlaybackRate=.9;player.playbackRate=.9;player.preservesPitch=true;currentNarration=player;speakingButton=button;
+    if(button.dataset.read==='chapter')player.onplaying=()=>{if(currentNarration===player)startReadingHighlight(player,key);};
     button.classList.add('is-speaking');button.innerHTML='<span aria-hidden="true">■</span> Detener';button.setAttribute('aria-pressed','true');
     $('audio-status').textContent='Dora está leyendo.';
     player.onended=()=>{if(currentNarration===player){stopReading();$('audio-status').textContent='Lectura terminada.';}};

@@ -16,3 +16,6 @@
 @media(max-width:650px){.story-figure{position:static;top:auto;width:100%}.story-photo{max-height:430px}.story-photo-caption{padding-top:12px;font-size:14px}}
 
 .audio-error{display:block;color:#a74728;font-size:14px;line-height:1.5;padding:8px 0;max-width:320px}.hero .audio-error{color:var(--sand)}
+
+.reading-word.is-reading{background:#ffe49b;color:#203e35;border-radius:3px;box-shadow:0 0 0 3px #ffe49b;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.follow-reading{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.5;margin:4px 0 20px;cursor:pointer}.follow-reading input{width:18px;height:18px;accent-color:var(--green);flex-shrink:0}
